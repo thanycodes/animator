@@ -142,9 +142,44 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   overflow: hidden;
   position: relative;
   display: flex;
+  flex-direction: column;
+  background: #0a0a14;
+}
+
+/* The drawing menu and sliders, in a bar along the top of the right pane. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 10px 16px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.app.code-hidden .toolbar { padding-left: 56px; }
+.toolbar select {
+  background: #2a2a4a;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls label { margin-left: 8px; }
+
+/* The space the canvas fills: everything between the toolbar and output. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a14;
+  padding: 12px;
   container-type: size;
 }
 
@@ -161,10 +196,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   color: #cfe3ff;
   white-space: pre-wrap;
   word-break: break-word;
+  flex-shrink: 0;
+  max-height: 22%;
+  border-top: 1px solid #3a3a5e;
+  background: #0f0f1e;
 }
+.output:empty { display: none; }
 /* Leave room for the reveal button, which only overlays this pane while the
    code column is hidden. */
-.app.code-hidden .output { padding-top: 48px; }
 
 /* Button that reveals the code column again when it is hidden. */
 .reveal-code {
@@ -179,5 +218,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .canvas {
   width: min(100cqw, 100cqh);
   height: min(100cqw, 100cqh);
+  /* Light paper, so black lines (the default) and colors all show up. */
+  background: #fbf8f0;
+  border-radius: 6px;
 }
 
